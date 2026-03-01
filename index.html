@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Премиальный фитнес-клуб в Ташкенте. Тренажерный зал, Fight Zone (бокс, MMA), SPA & Beauty Zone. Запишитесь онлайн.">
+  <meta name="theme-color" content="#C8A951">
+
+  <title>CHALLENGE — Gym · Fight Zone · SPA · Ташкент</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"  id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Notifications Container -->
+  <div class="notifications" id="notifications" aria-live="polite"></div>
+
+
+  <!-- ═══════════════════════════════════════
+       MOBILE NAV
+  ═══════════════════════════════════════ -->
+  <div class="mobile-nav" id="mobileNav" role="dialog" aria-label="Навигация">
+    <button class="mobile-nav__close" id="mobileNavClose" aria-label="Закрыть меню">✕</button>
+    <a href="#zones">Зоны</a>
+    <a href="#schedule">Расписание</a>
+    <a href="#pricing">Цены</a>
+    <a href="#trainers">Тренеры</a>
+    <a href="#contact">Записаться</a>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════ -->
+  <nav class="navbar" id="navbar" role="navigation">
+    <a href="#" class="navbar__logo">CHALL<span>ENGE</span></a>
+
+    <ul class="navbar__links">
+      <li><a href="#zones">Зоны</a></li>
+      <li><a href="#schedule">Расписание</a></li>
+      <li><a href="#pricing">Цены</a></li>
+      <li><a href="#trainers">Тренеры</a></li>
+      <li><a href="#contact" class="navbar__cta">Записаться →</a></li>
+    </ul>
+
+    <button class="navbar__burger" id="navBurger" aria-label="Открыть меню">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__lines">
+      <i></i><i></i><i></i>
+    </div>
+
+    <div class="hero__content">
+      <div class="hero__eyebrow">
+        <span>Ташкент · Премиум · 2024</span>
+      </div>
+
+      <h1 class="hero__title">
+        CHALLENGE
+        <b>YOUR LIMITS</b>
+      </h1>
+
+      <p class="hero__desc">
+        Премиальный фитнес-клуб в сердце Ташкента.
+        Тренажерный зал, Fight Zone и SPA под одной крышей.
+        Всё для вашего роста.
+      </p>
+
+      <div class="hero__buttons">
+        <a href="#contact" class="btn btn--gold">Записаться бесплатно</a>
+        <a href="#zones"   class="btn btn--ghost">Изучить клуб →</a>
+      </div>
+    </div>
+
+    <div class="hero__stats">
+      <div>
+        <div class="hero__stat-number" data-count="500">0+</div>
+        <div class="hero__stat-label">Членов клуба</div>
+      </div>
+      <div>
+        <div class="hero__stat-number" data-count="3">0</div>
+        <div class="hero__stat-label">Зоны</div>
+      </div>
+      <div>
+        <div class="hero__stat-number" data-count="15">0+</div>
+        <div class="hero__stat-label">Тренеров</div>
+      </div>
+    </div>
+
+    <div class="hero__scroll">
+      <div class="hero__scroll-bar"></div>
+      <span class="hero__scroll-label">Scroll</span>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       ZONES
+  ═══════════════════════════════════════ -->
+  <section class="section section--dark" id="zones">
+    <div class="section__label reveal">
+      <span>Инфраструктура</span>
+    </div>
+    <h2 class="section__title reveal">ТРИ<br>ЗОНЫ</h2>
+
+    <div class="zones__grid">
+
+      <div class="zone-card zone-card--gym reveal">
+        <div class="zone-card__bg"></div>
+        <div class="zone-card__glyph">🏋️</div>
+        <div class="zone-card__body">
+          <div class="zone-card__index">— 01</div>
+          <div class="zone-card__title">GYM &amp; FITNESS</div>
+          <div class="zone-card__text">
+            Профессиональное оборудование ведущих мировых брендов.
+            Кардио-зона, свободные веса, силовые тренажеры.
+            Персональные тренировки и индивидуальные программы.
+          </div>
+          <div class="zone-card__line"></div>
+        </div>
+      </div>
+
+      <div class="zone-card zone-card--fight reveal">
+        <div class="zone-card__bg"></div>
+        <div class="zone-card__glyph">🥊</div>
+        <div class="zone-card__body">
+          <div class="zone-card__index">— 02</div>
+          <div class="zone-card__title">FIGHT ZONE</div>
+          <div class="zone-card__text">
+            Бокс, MMA, кикбоксинг, борьба.
+            Профессиональные ринги и татами.
+            Тренировки для начинающих и опытных бойцов.
+          </div>
+          <div class="zone-card__line"></div>
+        </div>
+      </div>
+
+      <div class="zone-card zone-card--spa reveal">
+        <div class="zone-card__bg"></div>
+        <div class="zone-card__glyph">🧖</div>
+        <div class="zone-card__body">
+          <div class="zone-card__index">— 03</div>
+          <div class="zone-card__title">SPA &amp; BEAUTY</div>
+          <div class="zone-card__text">
+            Восстановление и уход за собой после тренировки.
+            Массаж, сауна, косметические процедуры.
+            Профессиональные мастера и уютная атмосфера.
+          </div>
+          <div class="zone-card__line"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       SCHEDULE
+  ═══════════════════════════════════════ -->
+  <section class="section" id="schedule">
+    <div class="section__label reveal">
+      <span>Занятия</span>
+    </div>
+    <h2 class="section__title reveal">РАСПИСАНИЕ<br>НА НЕДЕЛЮ</h2>
+
+    <div class="schedule__scroll reveal">
+      <div class="schedule__grid">
+
+        <!-- Заголовки дней -->
+        <div class="schedule__head">Пн</div>
+        <div class="schedule__head">Вт</div>
+        <div class="schedule__head">Ср</div>
+        <div class="schedule__head">Чт</div>
+        <div class="schedule__head">Пт</div>
+        <div class="schedule__head">Сб</div>
+        <div class="schedule__head">Вс</div>
+
+        <!-- Понедельник -->
+        <div>
+          <div class="class-item class-item--boxing">
+            <div class="class-item__time">07:00</div>
+            <div class="class-item__name">Бокс</div>
+            <div class="class-item__trainer">Артём К.</div>
+          </div>
+          <div class="class-item class-item--fitness">
+            <div class="class-item__time">10:00</div>
+            <div class="class-item__name">Фитнес</div>
+            <div class="class-item__trainer">Диля М.</div>
+          </div>
+          <div class="class-item class-item--mma">
+            <div class="class-item__time">18:00</div>
+            <div class="class-item__name">MMA</div>
+            <div class="class-item__trainer">Баходир Т.</div>
+          </div>
+        </div>
+
+        <!-- Вторник -->
+        <div>
+          <div class="class-item class-item--yoga">
+            <div class="class-item__time">08:00</div>
+            <div class="class-item__name">Йога</div>
+            <div class="class-item__trainer">Нилуфар А.</div>
+          </div>
+          <div class="class-item class-item--boxing">
+            <div class="class-item__time">12:00</div>
+            <div class="class-item__name">Кикбоксинг</div>
+            <div class="class-item__trainer">Артём К.</div>
+          </div>
+          <div class="class-item class-item--fitness">
+            <div class="class-item__time">19:00</div>
+            <div class="class-item__name">Силовая</div>
+            <div class="class-item__trainer">Алишер Р.</div>
+          </div>
+        </div>
+
+        <!-- Среда -->
+        <div>
+          <div class="class-item class-item--mma">
+            <div class="class-item__time">07:30</div>
+            <div class="class-item__name">Борьба</div>
+            <div class="class-item__trainer">Баходир Т.</div>
+          </div>
+          <div class="class-item class-item--fitness">
+            <div class="class-item__time">11:00</div>
+            <div class="class-item__name">Кардио</div>
+            <div class="class-item__trainer">Диля М.</div>
+          </div>
+          <div class="class-item class-item--boxing">
+            <div class="class-item__time">18:30</div>
+            <div class="class-item__name">Бокс</div>
+            <div class="class-item__trainer">Артём К.</div>
+          </div>
+        </div>
+
+        <!-- Четверг -->
+        <div>
+          <div class="class-item class-item--yoga">
+            <div class="class-item__time">09:00</div>
+            <div class="class-item__name">Стретчинг</div>
+            <div class="class-item__trainer">Нилуфар А.</div>
+          </div>
+          <div class="class-item class-item--mma">
+            <div class="class-item__time">13:00</div>
+            <div class="class-item__name">MMA</div>
+            <div class="class-item__trainer">Баходир Т.</div>
+          </div>
+          <div class="class-item class-item--fitness">
+            <div class="class-item__time">19:00</div>
+            <div class="class-item__name">Табата</div>
+            <div class="class-item__trainer">Алишер Р.</div>
+          </div>
+        </div>
+
+        <!-- Пятница -->
+        <div>
+          <div class="class-item class-item--boxing">
+            <div class="class-item__time">07:00</div>
+            <div class="class-item__name">Кикбоксинг</div>
+            <div class="class-item__trainer">Артём К.</div>
+          </div>
+          <div class="class-item class-item--fitness">
+            <div class="class-item__time">11:00</div>
+            <div class="class-item__name">HIIT</div>
+            <div class="class-item__trainer">Диля М.</div>
+          </div>
+          <div class="class-item class-item--yoga">
+            <div class="class-item__time">18:00</div>
+            <div class="class-item__name">Йога</div>
+            <div class="class-item__trainer">Нилуфар А.</div>
+          </div>
+        </div>
+
+        <!-- Суббота -->
+        <div>
+          <div class="class-item class-item--mma">
+            <div class="class-item__time">10:00</div>
+            <div class="class-item__name">Открытая трен.</div>
+            <div class="class-item__trainer">Все тренеры</div>
+          </div>
+          <div class="class-item class-item--kids">
+            <div class="class-item__time">12:00</div>
+            <div class="class-item__name">Бокс для детей</div>
+            <div class="class-item__trainer">Артём К.</div>
+          </div>
+          <div class="class-item class-item--fitness">
+            <div class="class-item__time">15:00</div>
+            <div class="class-item__name">Силовая</div>
+            <div class="class-item__trainer">Алишер Р.</div>
+          </div>
+        </div>
+
+        <!-- Воскресенье -->
+        <div>
+          <div class="class-item class-item--yoga">
+            <div class="class-item__time">10:00</div>
+            <div class="class-item__name">Медитация</div>
+            <div class="class-item__trainer">Нилуфар А.</div>
+          </div>
+          <div class="class-item class-item--fitness">
+            <div class="class-item__time">12:00</div>
+            <div class="class-item__name">Лёгкое кардио</div>
+            <div class="class-item__trainer">Диля М.</div>
+          </div>
+          <div class="class-item class-item--mma">
+            <div class="class-item__time">14:00</div>
+            <div class="class-item__name">Спарринг</div>
+            <div class="class-item__trainer">Баходир Т.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       PRICING
+  ═══════════════════════════════════════ -->
+  <section class="section section--dark" id="pricing">
+    <div class="section__label reveal">
+      <span>Тарифы</span>
+    </div>
+    <h2 class="section__title reveal">ВЫБЕРИ<br>СВОЙ ПЛАН</h2>
+
+    <div class="pricing__grid">
+
+      <div class="price-card reveal">
+        <div class="price-card__name">СТАРТ</div>
+        <div class="price-card__price">150K</div>
+        <div class="price-card__period">сум / месяц</div>
+        <ul class="price-card__features">
+          <li>Тренажерный зал</li>
+          <li>Кардио-зона</li>
+          <li>Шкафчик в раздевалке</li>
+          <li>Безлимитный доступ</li>
+        </ul>
+        <a href="#contact" class="price-card__btn">Выбрать тариф</a>
+      </div>
+
+      <div class="price-card price-card--featured reveal">
+        <div class="price-card__badge">Популярный</div>
+        <div class="price-card__name">PREMIUM</div>
+        <div class="price-card__price">280K</div>
+        <div class="price-card__period">сум / месяц</div>
+        <ul class="price-card__features">
+          <li>Всё из пакета Старт</li>
+          <li>Fight Zone — все секции</li>
+          <li>SPA-зона 2 раза/нед</li>
+          <li>Консультация тренера</li>
+          <li>Персональный шкафчик</li>
+        </ul>
+        <a href="#contact" class="price-card__btn">Выбрать тариф</a>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="price-card__name">ULTRA</div>
+        <div class="price-card__price">480K</div>
+        <div class="price-card__period">сум / месяц</div>
+        <ul class="price-card__features">
+          <li>Полный доступ ко всему</li>
+          <li>4 персональные трен.</li>
+          <li>SPA — безлимит</li>
+          <li>Планирование питания</li>
+          <li>Приоритетная запись</li>
+          <li>Guest pass ×2 / мес</li>
+        </ul>
+        <a href="#contact" class="price-card__btn">Выбрать тариф</a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       TRAINERS
+  ═══════════════════════════════════════ -->
+  <section class="section" id="trainers">
+    <div class="section__label reveal">
+      <span>Команда</span>
+    </div>
+    <h2 class="section__title reveal">НАШИ<br>ТРЕНЕРЫ</h2>
+
+    <div class="trainers__grid">
+
+      <div class="trainer-card reveal">
+        <div class="trainer-card__bg trainer-card__bg--1">
+          <div class="trainer-card__glyph">🥊</div>
+        </div>
+        <div class="trainer-card__info">
+          <div class="trainer-card__name">АРТЁМ КОВАЛЁВ</div>
+          <div class="trainer-card__role">Бокс · Кикбоксинг</div>
+          <div class="trainer-card__bio">КМС по боксу. 10 лет тренерского опыта. Чемпион Узбекистана 2019.</div>
+        </div>
+      </div>
+
+      <div class="trainer-card reveal">
+        <div class="trainer-card__bg trainer-card__bg--2">
+          <div class="trainer-card__glyph">🥋</div>
+        </div>
+        <div class="trainer-card__info">
+          <div class="trainer-card__name">БАХОДИР ТОШЕВ</div>
+          <div class="trainer-card__role">MMA · Борьба</div>
+          <div class="trainer-card__bio">Профессиональный боец MMA. Победитель региональных турниров. Тренер года 2023.</div>
+        </div>
+      </div>
+
+      <div class="trainer-card reveal">
+        <div class="trainer-card__bg trainer-card__bg--3">
+          <div class="trainer-card__glyph">🧘</div>
+        </div>
+        <div class="trainer-card__info">
+          <div class="trainer-card__name">НИЛУФАР АЗИМОВА</div>
+          <div class="trainer-card__role">Йога · Стретчинг</div>
+          <div class="trainer-card__bio">Сертифицированный инструктор йоги RYT-200. Специалист по восстановлению.</div>
+        </div>
+      </div>
+
+      <div class="trainer-card reveal">
+        <div class="trainer-card__bg trainer-card__bg--4">
+          <div class="trainer-card__glyph">💪</div>
+        </div>
+        <div class="trainer-card__info">
+          <div class="trainer-card__name">АЛИШЕР РАШИДОВ</div>
+          <div class="trainer-card__role">Фитнес · Нутрициология</div>
+          <div class="trainer-card__bio">Персональный тренер и нутрициолог. Специализация — трансформация тела.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       CONTACT
+  ═══════════════════════════════════════ -->
+  <section class="section section--dark" id="contact">
+    <div class="section__label reveal">
+      <span>Записаться</span>
+    </div>
+    <h2 class="section__title reveal">ЗАПИСЬ<br>В КЛУБ</h2>
+
+    <div class="contact__grid">
+
+      <!-- Contact Info -->
+      <div class="contact__info">
+
+        <div class="contact__item reveal">
+          <div class="contact__icon">📞</div>
+          <div>
+            <div class="contact__label">Телефон / Telegram</div>
+            <a href="tel:+998907070762"          class="contact__value">+998 (90) 707 07 62</a>
+            <a href="https://t.me/+998907070762" class="contact__value" target="_blank" rel="noopener">Написать в Telegram</a>
+          </div>
+        </div>
+
+        <div class="contact__item reveal">
+          <div class="contact__icon">📍</div>
+          <div>
+            <div class="contact__label">Адрес</div>
+            <span class="contact__value">Ташкент, Узбекистан</span>
+            <span class="contact__sub">Точный адрес уточните по телефону</span>
+          </div>
+        </div>
+
+        <div class="contact__item reveal">
+          <div class="contact__icon">🕐</div>
+          <div>
+            <div class="contact__label">Режим работы</div>
+            <span class="contact__value">Пн–Пт: 07:00 – 22:00</span>
+            <span class="contact__sub">Сб–Вс: 09:00 – 20:00</span>
+          </div>
+        </div>
+
+        <div class="contact__item reveal">
+          <div class="contact__icon">📱</div>
+          <div>
+            <div class="contact__label">Соцсети</div>
+            <a href="https://instagram.com/challenge.uz"  class="contact__value" target="_blank" rel="noopener">@challenge.uz</a>
+            <a href="https://challengeuz.taplink.ws"      class="contact__value" target="_blank" rel="noopener">challengeuz.taplink.ws</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Contact Form -->
+      <form class="form reveal" id="contactForm" novalidate>
+        <div class="form__row">
+          <div class="form__group">
+            <label class="form__label" for="fieldName">Имя *</label>
+            <input class="form__input" type="text" id="fieldName" placeholder="Иван Иванов" required>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="fieldPhone">Телефон *</label>
+            <input class="form__input" type="tel" id="fieldPhone" placeholder="+998 90 000 00 00" required>
+          </div>
+        </div>
+
+        <div class="form__group">
+          <label class="form__label" for="fieldZone">Интерес</label>
+          <select class="form__select" id="fieldZone">
+            <option value="">— Выбрать зону —</option>
+            <option>🏋️ Тренажерный зал</option>
+            <option>🥊 Fight Zone (бокс, MMA)</option>
+            <option>🧖 SPA &amp; Beauty Zone</option>
+            <option>💎 Premium-абонемент</option>
+            <option>🎯 Персональные тренировки</option>
+          </select>
+        </div>
+
+        <div class="form__group">
+          <label class="form__label" for="fieldPlan">Тариф</label>
+          <select class="form__select" id="fieldPlan">
+            <option value="">— Выбрать тариф —</option>
+            <option>Старт — 150,000 сум/мес</option>
+            <option>Premium — 280,000 сум/мес</option>
+            <option>Ultra — 480,000 сум/мес</option>
+            <option>Разовое посещение</option>
+          </select>
+        </div>
+
+        <div class="form__group">
+          <label class="form__label" for="fieldMessage">Комментарий</label>
+          <textarea class="form__textarea" id="fieldMessage" placeholder="Ваш вопрос или пожелание..."></textarea>
+        </div>
+
+        <button class="form__submit" type="submit" id="submitBtn">
+          <span id="submitText">Отправить заявку</span>
+          <span>→</span>
+        </button>
+
+        <p class="form__note">
+          Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
+          Мы перезвоним в течение 15 минут.
+        </p>
+      </form>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       MAP
+  ═══════════════════════════════════════ -->
+  <div class="map-bar">
+    <div class="map-bar__grid"></div>
+    <div class="map-bar__glow"></div>
+    <div class="map-bar__card">
+      <div class="map-bar__pin">📍</div>
+      <div class="map-bar__name">CHALLENGE FITNESS</div>
+      <div class="map-bar__city">Ташкент · Узбекистан</div>
+      <a href="https://maps.google.com/?q=Tashkent+Uzbekistan" target="_blank" rel="noopener" class="map-bar__link">
+        Открыть в Google Maps →
+      </a>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer__grid">
+
+      <div class="footer__brand">
+        <a href="#" class="navbar__logo">CHALL<span>ENGE</span></a>
+        <p>Премиальный фитнес-клуб в Ташкенте. Тренажерный зал, Fight Zone и SPA под одной крышей.</p>
+      </div>
+
+      <div class="footer__col">
+        <h5>Клуб</h5>
+        <ul>
+          <li><a href="#zones">Тренажерный зал</a></li>
+          <li><a href="#zones">Fight Zone</a></li>
+          <li><a href="#zones">SPA &amp; Beauty</a></li>
+          <li><a href="#schedule">Расписание</a></li>
+          <li><a href="#pricing">Тарифы</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h5>Контакты</h5>
+        <ul>
+          <li><a href="tel:+998907070762">+998 (90) 707 07 62</a></li>
+          <li><a href="https://t.me/+998907070762"         target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="https://instagram.com/challenge.uz" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://challengeuz.taplink.ws"     target="_blank" rel="noopener">Taplink</a></li>
+          <li><a href="admin.html" style="color: rgba(107,107,122,0.5)">Панель управления</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <span class="footer__copy">© 2026 Challenge Fitness Club — Ташкент. Все права защищены.</span>
+      <div class="footer__socials">
+        <a href="https://instagram.com/challenge.uz" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+        <a href="https://t.me/+998907070762"         target="_blank" rel="noopener" aria-label="Telegram">✈</a>
+        <a href="tel:+998907070762" aria-label="Позвонить">📞</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════
+       FLOATING CTA
+  ═══════════════════════════════════════ -->
+  <div class="float-cta">
+    <a href="https://t.me/+998907070762" class="float-cta__btn float-cta__btn--tg" target="_blank" rel="noopener">
+      ✈ Написать в Telegram
+    </a>
+    <a href="tel:+998907070762" class="float-cta__btn">
+      📞 (90) 707 07 62
+    </a>
+  </div>
+
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>

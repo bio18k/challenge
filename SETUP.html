@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Challenge — Инструкция по настройке</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#C8A951;--bg:#08080C;--bg2:#0E0E14;--bg3:#13131A;--border:rgba(255,255,255,0.07);--text:#EEEDF0;--muted:#9999AA;--green:#2ECC71;--blue:#3498DB}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;padding:0 0 80px}
+.hero{background:var(--bg2);border-bottom:1px solid var(--border);padding:56px;margin-bottom:0}
+.logo{font-size:20px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+h1{font-size:34px;font-weight:700;margin-bottom:12px}
+.sub{color:var(--muted);font-size:15px;max-width:600px}
+.wrap{max-width:820px;margin:0 auto;padding:52px 40px}
+h2{font-size:20px;font-weight:700;color:var(--text);margin:0 0 20px;display:flex;align-items:center;gap:12px}
+.step-card{background:var(--bg2);border:1px solid var(--border);padding:36px;margin-bottom:20px;position:relative}
+.step-card::before{content:attr(data-step);position:absolute;top:28px;right:28px;font-size:48px;font-weight:700;color:rgba(200,169,81,.08);font-family:'DM Sans';line-height:1}
+.step-card h3{font-size:16px;font-weight:700;margin-bottom:14px;color:var(--text)}
+p{font-size:14px;color:var(--muted);margin-bottom:12px}
+code{font-family:'DM Mono';background:var(--bg3);border:1px solid var(--border);color:var(--gold);padding:3px 8px;font-size:12px}
+pre{font-family:'DM Mono';background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:20px 24px;font-size:12px;overflow-x:auto;line-height:1.6;margin:14px 0}
+pre .comment{color:#6A6A7A}
+pre .key{color:var(--gold)}
+pre .val{color:var(--green)}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.notice{background:rgba(200,169,81,.08);border:1px solid rgba(200,169,81,.2);padding:16px 20px;font-size:13px;color:var(--muted);margin:16px 0;border-left:3px solid var(--gold)}
+.notice strong{color:var(--gold)}
+.files-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:32px}
+.file-card{background:var(--bg2);border:1px solid var(--border);padding:24px;text-align:center}
+.file-ico{font-size:36px;margin-bottom:10px}
+.file-name{font-family:'DM Mono';font-size:12px;color:var(--gold);margin-bottom:6px}
+.file-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.creds{background:var(--bg3);border:1px solid rgba(200,169,81,.2);padding:20px 24px;margin:14px 0}
+.cred-row{display:flex;gap:12px;align-items:center;margin-bottom:10px;font-size:13px}
+.cred-row:last-child{margin:0}
+.cred-lbl{color:var(--muted);min-width:80px;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.cred-val{font-family:'DM Mono';color:var(--green);font-size:13px;background:var(--bg2);padding:5px 12px;border:1px solid var(--border)}
+ol{padding-left:20px;display:flex;flex-direction:column;gap:10px}
+ol li{font-size:14px;color:var(--muted)}
+.tag-new{background:rgba(46,204,113,.12);color:var(--green);border:1px solid rgba(46,204,113,.25);font-size:10px;font-weight:700;letter-spacing:1px;padding:3px 8px;text-transform:uppercase}
+@media(max-width:600px){.wrap{padding:28px 20px}.hero{padding:32px 20px}.files-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="logo">⚡ Challenge CRM</div>
+  <h1>Инструкция по настройке</h1>
+  <p class="sub">Руководство по подключению Telegram бота, настройке CRM и публикации сайта. Займёт 10–15 минут.</p>
+</div>
+
+<div class="wrap">
+
+  <!-- FILES -->
+  <h2>📁 Состав системы</h2>
+  <div class="files-grid">
+    <div class="file-card">
+      <div class="file-ico">🌐</div>
+      <div class="file-name">index.html</div>
+      <div class="file-desc">Публичный сайт клуба с формой записи</div>
+    </div>
+    <div class="file-card">
+      <div class="file-ico">⚙️</div>
+      <div class="file-name">admin.html</div>
+      <div class="file-desc">CRM-панель: заявки, статусы, аналитика</div>
+    </div>
+    <div class="file-card">
+      <div class="file-ico">📖</div>
+      <div class="file-name">SETUP.html</div>
+      <div class="file-desc">Этот файл — инструкция по настройке</div>
+    </div>
+  </div>
+
+  <!-- DEFAULT CREDS -->
+  <div class="step-card" data-step="0">
+    <h3>🔐 Данные для входа по умолчанию</h3>
+    <p>Используйте эти данные для первого входа в CRM-панель. Смените пароль после входа в <strong>Настройки</strong>.</p>
+    <div class="creds">
+      <div class="cred-row"><span class="cred-lbl">Логин</span><span class="cred-val">admin</span></div>
+      <div class="cred-row"><span class="cred-lbl">Пароль</span><span class="cred-val">challenge2024</span></div>
+    </div>
+    <div class="notice"><strong>Важно:</strong> сразу смените пароль в разделе CRM → Настройки → Безопасность!</div>
+  </div>
+
+  <!-- TELEGRAM STEP 1 -->
+  <h2 style="margin-top:40px">✈ Настройка Telegram бота</h2>
+
+  <div class="step-card" data-step="1">
+    <h3>Шаг 1 — Создать бота через BotFather</h3>
+    <ol>
+      <li>Откройте Telegram и найдите <a href="https://t.me/BotFather" target="_blank">@BotFather</a></li>
+      <li>Напишите команду: <code>/newbot</code></li>
+      <li>Введите имя бота, например: <code>Challenge Notifications</code></li>
+      <li>Введите username бота, например: <code>challenge_notify_bot</code></li>
+      <li>BotFather пришлёт вам <strong>токен</strong> в формате:</li>
+    </ol>
+    <pre><span class="val">1234567890:AAxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</span>
+<span class="comment">← Скопируйте этот токен</span></pre>
+  </div>
+
+  <div class="step-card" data-step="2">
+    <h3>Шаг 2 — Узнать ваш Chat ID</h3>
+    <ol>
+      <li>Откройте Telegram и найдите <a href="https://t.me/userinfobot" target="_blank">@userinfobot</a></li>
+      <li>Напишите любое сообщение</li>
+      <li>Бот пришлёт ваш <strong>Chat ID</strong> — это число, например: <code>123456789</code></li>
+      <li>Также можно создать группу и получить её ID (начинается с минуса: <code>-1001234567890</code>)</li>
+    </ol>
+    <div class="notice"><strong>Важно:</strong> сначала напишите боту /start, иначе он не сможет отправлять вам сообщения!</div>
+  </div>
+
+  <div class="step-card" data-step="3">
+    <h3>Шаг 3 — Вставить токен в сайт (index.html)</h3>
+    <p>Откройте файл <code>index.html</code> в любом текстовом редакторе (Notepad, VS Code) и найдите раздел CONFIG:</p>
+    <pre><span class="comment">// ── CONFIG ──────────────────────────────</span>
+<span class="comment">// ЗАМЕНИТЕ на свои данные:</span>
+<span class="key">const</span> TG_BOT_TOKEN = <span class="val">'YOUR_BOT_TOKEN'</span>;   <span class="comment">// ← вставьте токен</span>
+<span class="key">const</span> TG_CHAT_ID   = <span class="val">'YOUR_CHAT_ID'</span>;    <span class="comment">// ← вставьте chat ID</span></pre>
+    <p>Замените <code>'YOUR_BOT_TOKEN'</code> и <code>'YOUR_CHAT_ID'</code> на ваши реальные значения:</p>
+    <pre><span class="key">const</span> TG_BOT_TOKEN = <span class="val">'1234567890:AAxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'</span>;
+<span class="key">const</span> TG_CHAT_ID   = <span class="val">'123456789'</span>;</pre>
+  </div>
+
+  <div class="step-card" data-step="4">
+    <h3>Шаг 4 — Протестировать через CRM</h3>
+    <ol>
+      <li>Откройте <code>admin.html</code> → войдите → перейдите в <strong>Настройки</strong></li>
+      <li>Вставьте токен и Chat ID в поля</li>
+      <li>Нажмите <strong>"Отправить тестовое сообщение"</strong></li>
+      <li>Если всё настроено — придёт сообщение в Telegram ✅</li>
+    </ol>
+    <div class="notice"><strong>Как выглядит уведомление:</strong><br><br>
+      🔔 <strong>Новая заявка — CHALLENGE</strong><br><br>
+      👤 Имя: Азиз Каримов<br>
+      📞 Телефон: +998901234567<br>
+      🎯 Зона: 🥊 Fight Zone<br>
+      💳 Тариф: Premium — 280,000 сум/мес<br>
+      💬 Комментарий: Хочу на бокс<br>
+      🕐 01.03.2026, 14:30
+    </div>
+  </div>
+
+  <!-- HOSTING -->
+  <h2 style="margin-top:40px">🚀 Публикация сайта</h2>
+
+  <div class="step-card" data-step="5">
+    <h3>Вариант А — Netlify (бесплатно, быстро)</h3>
+    <ol>
+      <li>Зайдите на <a href="https://netlify.com" target="_blank">netlify.com</a> → бесплатная регистрация</li>
+      <li>Нажмите <strong>"Add new site" → "Deploy manually"</strong></li>
+      <li>Перетащите папку с 3 файлами (<code>index.html</code>, <code>admin.html</code>, <code>SETUP.html</code>)</li>
+      <li>Сайт опубликован! Получите ссылку вида: <code>challenge-xyz.netlify.app</code></li>
+      <li>Можно подключить свой домен <code>challenge.uz</code> в настройках</li>
+    </ol>
+  </div>
+
+  <div class="step-card" data-step="6">
+    <h3>Вариант Б — GitHub Pages (бесплатно)</h3>
+    <ol>
+      <li>Создайте аккаунт на <a href="https://github.com" target="_blank">github.com</a></li>
+      <li>Создайте новый репозиторий: <strong>New repository → Public</strong></li>
+      <li>Загрузите файлы через кнопку <strong>"Add file → Upload files"</strong></li>
+      <li>Перейдите: Settings → Pages → Source: <strong>Deploy from branch (main)</strong></li>
+      <li>Сайт доступен по: <code>username.github.io/repo-name</code></li>
+    </ol>
+  </div>
+
+  <div class="step-card" data-step="7">
+    <h3>Вариант В — Локально (для демонстрации)</h3>
+    <p>Просто откройте <code>index.html</code> двойным кликом в браузере. Сайт работает без интернета. Форма сохраняет заявки в браузер. CRM-панель доступна через <code>admin.html</code>.</p>
+    <div class="notice"><strong>Примечание:</strong> отправка в Telegram работает только при наличии интернет-соединения. Заявки в CRM сохраняются всегда (в LocalStorage).</div>
+  </div>
+
+  <!-- CRM GUIDE -->
+  <h2 style="margin-top:40px">📋 Работа с CRM</h2>
+
+  <div class="step-card">
+    <h3>Как работает CRM</h3>
+    <ol>
+      <li>Клиент заполняет форму на сайте <code>index.html</code></li>
+      <li>Заявка сохраняется в браузер и отправляется в Telegram</li>
+      <li>В <code>admin.html</code> → "Заявки" вы видите все заявки</li>
+      <li>Меняйте статус прямо в таблице: <strong>Новая → В работе → Завершена</strong></li>
+      <li>Добавляйте заметки через кнопку ✏️</li>
+      <li>Завершённые клиенты автоматически попадают в раздел <strong>"Клиенты"</strong></li>
+      <li>Экспортируйте данные в Excel через кнопку 📤</li>
+    </ol>
+    <div class="notice" style="margin-top:16px"><strong>Важно:</strong> Данные хранятся в браузере (LocalStorage). Не удаляйте историю браузера. Для надёжности периодически делайте экспорт CSV.</div>
+  </div>
+
+  <!-- QUICK LINKS -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:40px">
+    <a href="index.html" style="display:block;background:var(--gold);color:var(--bg);padding:16px 20px;text-align:center;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none">🌐 Открыть сайт</a>
+    <a href="admin.html" style="display:block;background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:16px 20px;text-align:center;font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none">⚙️ Открыть CRM</a>
+    <a href="https://t.me/BotFather" target="_blank" style="display:block;background:var(--bg2);border:1px solid rgba(200,169,81,.2);color:var(--gold);padding:16px 20px;text-align:center;font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none">✈ BotFather →</a>
+  </div>
+
+  <p style="margin-top:40px;font-size:12px;color:var(--muted);text-align:center">Challenge Fitness Club · Ташкент · 2026</p>
+</div>
+</body>
+</html>

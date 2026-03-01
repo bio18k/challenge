@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Challenge CRM — Панель управления</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C8A951;--gold2:#E2C97A;--gold3:rgba(200,169,81,0.1);
+  --bg:#08080C;--bg2:#0E0E14;--bg3:#13131A;--bg4:#18181F;--bg5:#1E1E26;
+  --border:rgba(255,255,255,0.06);--border2:rgba(200,169,81,0.2);
+  --text:#EEEDF0;--muted:#6A6A7A;--muted2:#9999AA;
+  --green:#2ECC71;--yellow:#F1C40F;--red:#E74C3C;--blue:#3498DB;
+  --sidebar:220px;
+}
+html,body{height:100%}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);display:flex}
+
+/* ── LOGIN ── */
+#loginWrap{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:2000;flex-direction:column;gap:0}
+.login-card{width:400px;background:var(--bg2);border:1px solid var(--border);padding:52px 44px}
+.login-logo{font-family:'DM Sans';font-size:22px;font-weight:700;letter-spacing:4px;text-transform:uppercase;margin-bottom:8px;color:var(--gold)}
+.login-sub{font-size:12px;color:var(--muted);margin-bottom:36px;letter-spacing:.5px}
+.lf{display:flex;flex-direction:column;gap:14px}
+.lf label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
+.lf input{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:14px 16px;font-family:'DM Sans';font-size:14px;outline:none;width:100%;transition:border-color .2s}
+.lf input:focus{border-color:var(--gold)}
+.lf-btn{background:var(--gold);border:none;color:var(--bg);padding:15px;font-family:'DM Sans';font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;width:100%;margin-top:8px;transition:background .2s}
+.lf-btn:hover{background:var(--gold2)}
+.login-err{background:rgba(231,76,60,.12);border:1px solid rgba(231,76,60,.3);color:#E74C3C;padding:12px 16px;font-size:12px;display:none}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100}
+.sb-logo{padding:26px 24px 20px;border-bottom:1px solid var(--border)}
+.sb-logo-txt{font-size:17px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.sb-logo-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+nav.sb-nav{padding:20px 0;flex:1;overflow-y:auto}
+.sb-section{padding:0 16px 4px;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:16px;margin-bottom:6px}
+.sb-item{display:flex;align-items:center;gap:12px;padding:10px 20px;cursor:pointer;border-left:2px solid transparent;transition:.2s;color:var(--muted2);font-size:13px;font-weight:500;user-select:none;text-decoration:none}
+.sb-item:hover,.sb-item.active{color:var(--text);background:var(--bg3);border-left-color:var(--gold)}
+.sb-item.active{color:var(--gold)}
+.sb-ico{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.sb-badge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px}
+.sb-badge.gold{background:var(--gold);color:var(--bg)}
+.sb-bottom{padding:16px;border-top:1px solid var(--border)}
+.sb-user{display:flex;align-items:center;gap:10px;padding:12px;background:var(--bg3);cursor:pointer;transition:background .2s}
+.sb-user:hover{background:var(--bg4)}
+.sb-avatar{width:34px;height:34px;background:var(--gold3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.sb-uname{font-size:12px;font-weight:600;color:var(--text)}
+.sb-urole{font-size:10px;color:var(--muted)}
+.sb-logout{font-size:10px;color:var(--muted);cursor:pointer;margin-top:6px;text-align:center;transition:color .2s;padding:6px}
+.sb-logout:hover{color:var(--red)}
+
+/* ── MAIN ── */
+main{margin-left:var(--sidebar);flex:1;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.topbar-title{font-size:18px;font-weight:600;color:var(--text)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.tb-search{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:9px 14px 9px 38px;font-family:'DM Sans';font-size:13px;outline:none;width:220px;transition:border-color .2s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%236A6A7A' viewBox='0 0 20 20'%3E%3Cpath d='M9 3a6 6 0 100 12A6 6 0 009 3zm-8 6a8 8 0 1114.32 4.906l4.387 4.387-1.414 1.414-4.387-4.387A8 8 0 011 9z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center;background-size:16px}
+.tb-search:focus{border-color:var(--gold)}
+.tb-btn{background:var(--gold);border:none;color:var(--bg);padding:9px 18px;font-family:'DM Sans';font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background .2s;white-space:nowrap}
+.tb-btn:hover{background:var(--gold2)}
+.tb-icon-btn{width:36px;height:36px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:border-color .2s}
+.tb-icon-btn:hover{border-color:var(--gold)}
+
+/* ── PAGE ── */
+.page{padding:32px;display:none;flex-direction:column;gap:28px;animation:fadeIn .3s ease}
+.page.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── DASHBOARD STATS ── */
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);padding:26px 28px;position:relative;overflow:hidden;transition:border-color .25s}
+.stat-card:hover{border-color:var(--border2)}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.5}
+.stat-card.green::before{background:var(--green)}
+.stat-card.blue::before{background:var(--blue)}
+.stat-card.red::before{background:var(--red)}
+.sc-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.sc-val{font-size:36px;font-weight:700;color:var(--text);line-height:1}
+.sc-gold{color:var(--gold)}
+.sc-green{color:var(--green)}
+.sc-delta{font-size:11px;color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:5px}
+.sc-delta.up{color:var(--green)}
+.sc-ico{position:absolute;right:20px;top:20px;font-size:28px;opacity:.12}
+
+/* ── CHART BAR ── */
+.chart-row{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.card{background:var(--bg2);border:1px solid var(--border);padding:28px}
+.card-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:20px;display:flex;align-items:center;justify-content:space-between}
+.card-title span{font-size:11px;color:var(--muted);font-weight:400}
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:120px}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.bar-fill{width:100%;background:var(--gold3);border:1px solid var(--border2);transition:height .6s ease;border-top:2px solid var(--gold);min-height:4px}
+.bar-fill:hover{background:rgba(200,169,81,.2)}
+.bar-lbl{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.bar-val{font-size:10px;color:var(--gold);font-weight:600}
+
+/* ── DONUT ── */
+.donut-wrap{display:flex;flex-direction:column;gap:12px}
+.donut-row{display:flex;align-items:center;gap:10px}
+.donut-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.donut-lbl{font-size:12px;color:var(--muted2);flex:1}
+.donut-pct{font-size:12px;color:var(--text);font-weight:600}
+
+/* ── TABLE ── */
+.table-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tf-btn{padding:8px 16px;background:var(--bg3);border:1px solid var(--border);color:var(--muted2);font-family:'DM Sans';font-size:11px;font-weight:600;letter-spacing:1px;cursor:pointer;transition:all .2s}
+.tf-btn:hover,.tf-btn.active{background:var(--gold3);border-color:var(--gold);color:var(--gold)}
+.table-wrap{background:var(--bg2);border:1px solid var(--border);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+thead th{padding:13px 18px;text-align:left;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);background:var(--bg3);border-bottom:1px solid var(--border);white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--border);transition:background .15s}
+tbody tr:last-child{border:none}
+tbody tr:hover{background:var(--bg3)}
+td{padding:14px 18px;font-size:13px;color:var(--muted2);vertical-align:middle}
+td.td-name{color:var(--text);font-weight:500}
+td.td-phone a{color:var(--gold);text-decoration:none;font-family:'DM Mono';font-size:12px}
+td.td-phone a:hover{text-decoration:underline}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.badge.new{background:rgba(52,152,219,.15);color:#3498DB;border:1px solid rgba(52,152,219,.3)}
+.badge.working{background:rgba(241,196,15,.12);color:#F1C40F;border:1px solid rgba(241,196,15,.3)}
+.badge.done{background:rgba(46,204,113,.12);color:#2ECC71;border:1px solid rgba(46,204,113,.3)}
+.badge.lost{background:rgba(231,76,60,.1);color:#E74C3C;border:1px solid rgba(231,76,60,.25)}
+.status-sel{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:5px 10px;font-family:'DM Sans';font-size:11px;outline:none;cursor:pointer;appearance:none;transition:border-color .2s}
+.status-sel:focus{border-color:var(--gold)}
+.act-btn{width:30px;height:30px;background:var(--bg3);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;transition:all .2s;vertical-align:middle}
+.act-btn:hover{border-color:var(--gold);background:var(--gold3)}
+.td-time{font-family:'DM Mono';font-size:11px;color:var(--muted)}
+.empty-row td{text-align:center;padding:48px;color:var(--muted);font-style:italic}
+
+/* ── MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:500;display:none;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);width:520px;max-width:95vw;max-height:90vh;overflow-y:auto;padding:36px;position:relative}
+.modal h3{font-size:18px;font-weight:700;margin-bottom:24px;color:var(--text);padding-right:30px}
+.modal-close{position:absolute;top:20px;right:20px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1;transition:color .2s}
+.modal-close:hover{color:var(--red)}
+.mf{display:flex;flex-direction:column;gap:14px}
+.mf label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.mf input,.mf select,.mf textarea{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:12px 14px;font-family:'DM Sans';font-size:13px;outline:none;width:100%;transition:border-color .2s}
+.mf input:focus,.mf select:focus,.mf textarea:focus{border-color:var(--gold)}
+.mf select option{background:#1a1a20}
+.mf textarea{height:100px;resize:vertical}
+.mf-actions{display:flex;gap:10px;margin-top:6px}
+.mf-save{background:var(--gold);border:none;color:var(--bg);padding:13px 28px;font-family:'DM Sans';font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;flex:1;transition:background .2s}
+.mf-save:hover{background:var(--gold2)}
+.mf-cancel{background:var(--bg3);border:1px solid var(--border);color:var(--muted2);padding:13px 28px;font-family:'DM Sans';font-weight:600;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;flex:1;transition:all .2s}
+.mf-cancel:hover{border-color:var(--red);color:var(--red)}
+.mf-delete{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#E74C3C;padding:13px 20px;font-family:'DM Sans';font-weight:600;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.mf-delete:hover{background:rgba(231,76,60,.2)}
+.detail-row{display:flex;gap:6px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.detail-row:last-child{border:none}
+.detail-row strong{color:var(--muted2);min-width:100px;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding-top:2px}
+
+/* ── SETTINGS ── */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.setting-card{background:var(--bg2);border:1px solid var(--border);padding:28px}
+.setting-title{font-size:14px;font-weight:600;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:8px}
+.setting-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:20px}
+.sf{display:flex;flex-direction:column;gap:12px}
+.sf label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.sf input,.sf textarea{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:11px 14px;font-family:'DM Mono';font-size:12px;outline:none;width:100%;transition:border-color .2s}
+.sf input:focus,.sf textarea:focus{border-color:var(--gold)}
+.sf textarea{height:80px;resize:vertical}
+.sf-save{background:var(--gold);border:none;color:var(--bg);padding:12px 24px;font-family:'DM Sans';font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .2s;margin-top:4px}
+.sf-save:hover{background:var(--gold2)}
+.tg-test-btn{background:var(--bg4);border:1px solid var(--border2);color:var(--gold);padding:10px 20px;font-family:'DM Sans';font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;letter-spacing:1px;display:flex;align-items:center;gap:8px;width:100%}
+.tg-test-btn:hover{background:var(--gold3)}
+.notice{background:rgba(200,169,81,.08);border:1px solid var(--border2);padding:16px;font-size:12px;color:var(--muted2);line-height:1.7}
+.notice strong{color:var(--gold)}
+.notice code{font-family:'DM Mono';background:var(--bg3);padding:2px 6px;font-size:11px;color:var(--text)}
+
+/* ── TOAST ── */
+.crm-toast{position:fixed;bottom:28px;right:28px;background:var(--green);color:#fff;padding:14px 22px;font-weight:700;font-size:13px;opacity:0;transform:translateY(8px);transition:all .3s;z-index:1000;pointer-events:none}
+.crm-toast.err{background:var(--red)}
+.crm-toast.show{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  :root{--sidebar:0px}
+  .sidebar{display:none}
+  main{margin-left:0}
+  .dash-stats{grid-template-columns:1fr 1fr}
+  .chart-row{grid-template-columns:1fr}
+  .settings-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .dash-stats{grid-template-columns:1fr}
+  .topbar{padding:0 16px}
+  .page{padding:16px}
+  .tb-search{width:140px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginWrap">
+  <div class="login-card">
+    <div class="login-logo">⚡ CHALLENGE</div>
+    <div class="login-sub">CRM · Панель администратора</div>
+    <div class="lf">
+      <div>
+        <label>Логин</label>
+        <input type="text" id="lUser" placeholder="admin" autocomplete="username">
+      </div>
+      <div>
+        <label>Пароль</label>
+        <input type="password" id="lPass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div class="login-err" id="loginErr">Неверный логин или пароль</div>
+      <button class="lf-btn" onclick="doLogin()">Войти в систему →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-txt">Challenge</div>
+    <div class="sb-logo-sub">CRM v1.0</div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section">Главная</div>
+    <a class="sb-item active" onclick="showPage('dashboard',this)"><span class="sb-ico">📊</span> Дашборд</a>
+    <div class="sb-section">Клиенты</div>
+    <a class="sb-item" onclick="showPage('leads',this)"><span class="sb-ico">📋</span> Заявки <span class="sb-badge" id="newBadge">0</span></a>
+    <a class="sb-item" onclick="showPage('clients',this)"><span class="sb-ico">👥</span> Клиенты</a>
+    <div class="sb-section">Управление</div>
+    <a class="sb-item" onclick="showPage('settings',this)"><span class="sb-ico">⚙️</span> Настройки</a>
+    <a class="sb-item" href="index.html" target="_blank"><span class="sb-ico">🌐</span> Сайт</a>
+  </nav>
+  <div class="sb-bottom">
+    <div class="sb-user">
+      <div class="sb-avatar">👤</div>
+      <div><div class="sb-uname">Администратор</div><div class="sb-urole">Challenge Club</div></div>
+    </div>
+    <div class="sb-logout" onclick="doLogout()">Выйти из системы</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main>
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-title" id="pageTitle">Дашборд</div>
+    <div class="topbar-right">
+      <input class="tb-search" type="text" id="searchInput" placeholder="Поиск..." oninput="filterLeads()">
+      <button class="tb-btn" onclick="openAddModal()">+ Добавить</button>
+      <div class="tb-icon-btn" onclick="exportCSV()" title="Экспорт CSV">📤</div>
+      <div class="tb-icon-btn" onclick="loadLeads()" title="Обновить">🔄</div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <div class="dash-stats">
+      <div class="stat-card"><div class="sc-ico">📋</div><div class="sc-label">Всего заявок</div><div class="sc-val sc-gold" id="totalLeads">0</div><div class="sc-delta" id="deltaTotal">за всё время</div></div>
+      <div class="stat-card green"><div class="sc-ico">🆕</div><div class="sc-label">Новые</div><div class="sc-val sc-green" id="newLeads">0</div><div class="sc-delta up" id="deltaNew">▲ сегодня</div></div>
+      <div class="stat-card blue"><div class="sc-ico">✅</div><div class="sc-label">Завершены</div><div class="sc-val" style="color:var(--blue)" id="doneLeads">0</div><div class="sc-delta">записаны в клуб</div></div>
+      <div class="stat-card red"><div class="sc-ico">💰</div><div class="sc-label">Конверсия</div><div class="sc-val" id="convRate">0%</div><div class="sc-delta">от заявок к записи</div></div>
+    </div>
+    <div class="chart-row">
+      <div class="card">
+        <div class="card-title">Заявки по дням <span id="chartPeriod">последние 7 дней</span></div>
+        <div class="bar-chart" id="barChart"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">По зонам</div>
+        <div class="donut-wrap" id="donutChart"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Последние заявки <span>5 записей</span></div>
+      <div id="recentTable"></div>
+    </div>
+  </div>
+
+  <!-- LEADS TABLE -->
+  <div class="page" id="page-leads">
+    <div class="table-filters">
+      <button class="tf-btn active" onclick="filterByStatus('',this)">Все</button>
+      <button class="tf-btn" onclick="filterByStatus('new',this)">Новые</button>
+      <button class="tf-btn" onclick="filterByStatus('working',this)">В работе</button>
+      <button class="tf-btn" onclick="filterByStatus('done',this)">Завершены</button>
+      <button class="tf-btn" onclick="filterByStatus('lost',this)">Отказ</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Имя</th>
+            <th>Телефон</th>
+            <th>Зона</th>
+            <th>Тариф</th>
+            <th>Статус</th>
+            <th>Дата</th>
+            <th>Заметка</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="leadsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CLIENTS -->
+  <div class="page" id="page-clients">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Имя</th>
+            <th>Телефон</th>
+            <th>Тариф</th>
+            <th>Дата записи</th>
+            <th>Заметки</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="clientsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="page" id="page-settings">
+    <div class="settings-grid">
+      <!-- Telegram -->
+      <div class="setting-card">
+        <div class="setting-title">✈ Telegram уведомления</div>
+        <div class="setting-desc">При каждой новой заявке с сайта вы получите сообщение в Telegram. Для этого нужен токен бота и ваш Chat ID.</div>
+        <div class="notice" style="margin-bottom:16px">
+          <strong>Как настроить:</strong><br>
+          1. Создайте бота через <a href="https://t.me/BotFather" target="_blank" style="color:var(--gold)">@BotFather</a> → получите <code>BOT_TOKEN</code><br>
+          2. Узнайте ваш <code>CHAT_ID</code> через <a href="https://t.me/userinfobot" target="_blank" style="color:var(--gold)">@userinfobot</a><br>
+          3. Вставьте данные ниже и нажмите Сохранить<br>
+          4. Скопируйте токен в <code>index.html</code> (строка CONFIG)
+        </div>
+        <div class="sf">
+          <div>
+            <label>Bot Token</label>
+            <input type="text" id="sTgToken" placeholder="8616270682:AAG4JCfoWS8KkwG6MoFfq_PUMUkDblA3xes">
+          </div>
+          <div>
+            <label>Chat ID</label>
+            <input type="text" id="sTgChatId" placeholder="8472334933">
+          </div>
+          <button class="tg-test-btn" onclick="testTelegram()">
+            <span>🔔</span> Отправить тестовое сообщение
+          </button>
+          <button class="sf-save" onclick="saveTgSettings()">Сохранить настройки</button>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="setting-card">
+        <div class="setting-title">🔐 Безопасность</div>
+        <div class="setting-desc">Смените пароль для доступа в панель управления. Используйте надёжный пароль.</div>
+        <div class="sf">
+          <div>
+            <label>Логин</label>
+            <input type="text" id="sLogin" placeholder="admin">
+          </div>
+          <div>
+            <label>Новый пароль</label>
+            <input type="password" id="sPass" placeholder="Минимум 8 символов">
+          </div>
+          <div>
+            <label>Подтверждение пароля</label>
+            <input type="password" id="sPass2" placeholder="Повторите пароль">
+          </div>
+          <button class="sf-save" onclick="saveCredentials()">Обновить данные</button>
+        </div>
+      </div>
+
+      <!-- Export -->
+      <div class="setting-card">
+        <div class="setting-title">📤 Данные и экспорт</div>
+        <div class="setting-desc">Все заявки хранятся в LocalStorage браузера. Экспортируйте в CSV для Excel или Google Sheets.</div>
+        <div class="sf" style="gap:10px">
+          <button class="sf-save" onclick="exportCSV()">Скачать CSV (все заявки)</button>
+          <button class="sf-save" onclick="exportCSV('done')" style="background:var(--bg4);color:var(--gold);border:1px solid var(--border2)">Скачать CSV (завершённые)</button>
+          <button onclick="clearAllData()" style="background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#E74C3C;padding:12px 24px;font-family:'DM Sans';font-size:11px;font-weight:600;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:all .2s;margin-top:8px">🗑 Очистить все данные</button>
+        </div>
+      </div>
+
+      <!-- Stats summary -->
+      <div class="setting-card">
+        <div class="setting-title">📊 Информация о системе</div>
+        <div class="sf">
+          <div class="detail-row"><strong>Версия CRM</strong><span>Challenge CRM v1.0</span></div>
+          <div class="detail-row"><strong>Хранилище</strong><span>LocalStorage браузера</span></div>
+          <div class="detail-row"><strong>Всего заявок</strong><span id="settingsTotal">—</span></div>
+          <div class="detail-row"><strong>Последняя</strong><span id="settingsLast">—</span></div>
+          <div class="detail-row"><strong>Сайт</strong><a href="index.html" target="_blank" style="color:var(--gold)">index.html →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- MODAL: Add/Edit Lead -->
+<div class="modal-bg" id="leadModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('leadModal')">✕</button>
+    <h3 id="modalTitle">Новая заявка</h3>
+    <div class="mf">
+      <input type="hidden" id="mId">
+      <div class="f2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div><label>Имя *</label><input type="text" id="mName" placeholder="Иван Иванов" class="mf-input"></div>
+        <div><label>Телефон *</label><input type="tel" id="mPhone" placeholder="+998 90 000 00 00" class="mf-input"></div>
+      </div>
+      <div><label>Зона</label>
+        <select id="mZone" class="mf-input">
+          <option value="">— Выбрать —</option>
+          <option>🏋️ Тренажерный зал</option>
+          <option>🥊 Fight Zone (бокс, MMA)</option>
+          <option>🧖 SPA &amp; Beauty Zone</option>
+          <option>💎 Premium-абонемент</option>
+          <option>🎯 Персональные тренировки</option>
+        </select>
+      </div>
+      <div><label>Тариф</label>
+        <select id="mPlan" class="mf-input">
+          <option value="">— Выбрать —</option>
+          <option>Старт — 150,000 сум/мес</option>
+          <option>Premium — 280,000 сум/мес</option>
+          <option>Ultra — 480,000 сум/мес</option>
+          <option>Разовое посещение</option>
+        </select>
+      </div>
+      <div><label>Статус</label>
+        <select id="mStatus" class="mf-input">
+          <option value="new">🆕 Новая</option>
+          <option value="working">⚡ В работе</option>
+          <option value="done">✅ Завершена</option>
+          <option value="lost">❌ Отказ</option>
+        </select>
+      </div>
+      <div><label>Заметка</label><textarea id="mNote" placeholder="Ваши заметки по клиенту..."></textarea></div>
+      <div class="mf-actions">
+        <button class="mf-save" onclick="saveLead()">Сохранить</button>
+        <button class="mf-cancel" onclick="closeModal('leadModal')">Отмена</button>
+        <button class="mf-delete" id="mDeleteBtn" onclick="deleteLead()" style="display:none">🗑</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: View Detail -->
+<div class="modal-bg" id="detailModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('detailModal')">✕</button>
+    <h3>Детали заявки</h3>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<div class="crm-toast" id="crmToast"></div>
+
+<style>
+.mf-input{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:12px 14px;font-family:'DM Sans';font-size:13px;outline:none;width:100%;transition:border-color .2s;appearance:none}
+.mf-input:focus{border-color:var(--gold)}
+.mf-input option{background:#1a1a20}
+</style>
+
+<script>
+// ─────────────────────────────────────────────
+// AUTH
+// ─────────────────────────────────────────────
+let AUTH = JSON.parse(localStorage.getItem('crm_auth') || '{"login":"admin","pass":"challenge2024"}');
+let currentFilter = '';
+let editingId = null;
+
+function doLogin(){
+  const u = document.getElementById('lUser').value.trim();
+  const p = document.getElementById('lPass').value;
+  if(u === AUTH.login && p === AUTH.pass){
+    document.getElementById('loginWrap').style.display = 'none';
+    loadAll();
+  } else {
+    document.getElementById('loginErr').style.display = 'block';
+    document.getElementById('lPass').value = '';
+  }
+}
+document.getElementById('lUser').addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('lPass').focus(); });
+document.getElementById('lPass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+
+function doLogout(){
+  document.getElementById('loginWrap').style.display = 'flex';
+  document.getElementById('lUser').value = '';
+  document.getElementById('lPass').value = '';
+}
+
+// ─────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────
+function getLeads(){ return JSON.parse(localStorage.getItem('challenge_leads') || '[]'); }
+function saveLeads(arr){ localStorage.setItem('challenge_leads', JSON.stringify(arr)); }
+function getTgSettings(){ return JSON.parse(localStorage.getItem('crm_tg') || '{"token":"","chatId":""}'); }
+
+// ─────────────────────────────────────────────
+// PAGES
+// ─────────────────────────────────────────────
+const pageTitles = { dashboard:'Дашборд', leads:'Заявки', clients:'Клиенты', settings:'Настройки' };
+function showPage(id, el){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(el) el.classList.add('active');
+  document.getElementById('pageTitle').textContent = pageTitles[id] || id;
+  if(id === 'leads') renderLeads();
+  if(id === 'clients') renderClients();
+  if(id === 'dashboard') renderDashboard();
+  if(id === 'settings') renderSettings();
+}
+
+// ─────────────────────────────────────────────
+// DASHBOARD
+// ─────────────────────────────────────────────
+function renderDashboard(){
+  const leads = getLeads();
+  const today = new Date().toDateString();
+  const todayLeads = leads.filter(l => new Date(l.createdAt).toDateString() === today);
+  const done = leads.filter(l => l.status === 'done');
+  document.getElementById('totalLeads').textContent = leads.length;
+  document.getElementById('newLeads').textContent = leads.filter(l => l.status === 'new').length;
+  document.getElementById('doneLeads').textContent = done.length;
+  document.getElementById('convRate').textContent = leads.length ? Math.round(done.length/leads.length*100)+'%' : '0%';
+  document.getElementById('deltaNew').textContent = '▲ '+todayLeads.length+' сегодня';
+  
+  // Badge
+  document.getElementById('newBadge').textContent = leads.filter(l=>l.status==='new').length;
+
+  // Bar chart — last 7 days
+  const chart = document.getElementById('barChart');
+  chart.innerHTML = '';
+  const days = [];
+  for(let i=6;i>=0;i--){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const key = d.toDateString();
+    const count = leads.filter(l => new Date(l.createdAt).toDateString()===key).length;
+    const labels = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+    days.push({label: labels[d.getDay()], count});
+  }
+  const max = Math.max(...days.map(d=>d.count), 1);
+  days.forEach(d => {
+    const pct = Math.round(d.count/max*100);
+    chart.innerHTML += `<div class="bar-col">
+      <div class="bar-val">${d.count}</div>
+      <div class="bar-fill" style="height:${Math.max(pct,4)}%"></div>
+      <div class="bar-lbl">${d.label}</div>
+    </div>`;
+  });
+
+  // Donut — by zone
+  const zones = {};
+  leads.forEach(l => {
+    const z = l.zone || 'Не указано';
+    zones[z] = (zones[z]||0)+1;
+  });
+  const colors = ['#C8A951','#5189C8','#A851C8','#51C870','#C85151','#6A6A7A'];
+  const donut = document.getElementById('donutChart');
+  donut.innerHTML = '';
+  const total = leads.length || 1;
+  Object.entries(zones).slice(0,6).forEach(([z,c],i) => {
+    donut.innerHTML += `<div class="donut-row">
+      <div class="donut-dot" style="background:${colors[i%colors.length]}"></div>
+      <div class="donut-lbl">${z.replace(/^[^ ]+ /,'').replace(/ \(.*\)/,'') || z}</div>
+      <div class="donut-pct">${Math.round(c/total*100)}%</div>
+    </div>`;
+  });
+  if(!Object.keys(zones).length) donut.innerHTML = '<div style="color:var(--muted);font-size:12px;text-align:center;padding:20px">Нет данных</div>';
+
+  // Recent leads
+  const recent = leads.slice(0,5);
+  const rt = document.getElementById('recentTable');
+  if(!recent.length){ rt.innerHTML = '<p style="padding:16px;font-size:13px;color:var(--muted)">Заявок пока нет</p>'; return; }
+  rt.innerHTML = `<table style="width:100%;border-collapse:collapse">
+    <thead><tr>
+      <th style="padding:10px 16px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:1px solid var(--border)">Имя</th>
+      <th style="padding:10px 16px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:1px solid var(--border)">Телефон</th>
+      <th style="padding:10px 16px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:1px solid var(--border)">Статус</th>
+      <th style="padding:10px 16px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:1px solid var(--border)">Время</th>
+    </tr></thead>
+    <tbody>${recent.map(l=>`<tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:12px 16px;font-size:13px;font-weight:500;color:var(--text)">${esc(l.name)}</td>
+      <td style="padding:12px 16px"><a href="tel:${l.phone}" style="color:var(--gold);text-decoration:none;font-family:'DM Mono';font-size:12px">${esc(l.phone)}</a></td>
+      <td style="padding:12px 16px">${statusBadge(l.status)}</td>
+      <td style="padding:12px 16px;font-size:11px;color:var(--muted);font-family:'DM Mono'">${formatTime(l.createdAt)}</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+// ─────────────────────────────────────────────
+// LEADS TABLE
+// ─────────────────────────────────────────────
+function loadLeads(){ renderLeads(); renderDashboard(); }
+function loadAll(){ renderDashboard(); renderLeads(); renderClients(); renderSettings(); }
+
+function renderLeads(){
+  const q = (document.getElementById('searchInput').value||'').toLowerCase();
+  let leads = getLeads();
+  if(currentFilter) leads = leads.filter(l=>l.status===currentFilter);
+  if(q) leads = leads.filter(l=>
+    (l.name||'').toLowerCase().includes(q)||
+    (l.phone||'').includes(q)||
+    (l.zone||'').toLowerCase().includes(q)
+  );
+  const tbody = document.getElementById('leadsBody');
+  if(!leads.length){
+    tbody.innerHTML = `<tr class="empty-row"><td colspan="9">Заявок не найдено</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = leads.map((l,i)=>`
+    <tr>
+      <td style="color:var(--muted);font-size:11px">${i+1}</td>
+      <td class="td-name">${esc(l.name)}</td>
+      <td class="td-phone"><a href="tel:${l.phone}">${esc(l.phone)}</a></td>
+      <td>${esc(l.zone||'—')}</td>
+      <td>${esc(l.plan||'—')}</td>
+      <td>
+        <select class="status-sel" onchange="updateStatus(${l.id},this.value)">
+          <option value="new" ${l.status==='new'?'selected':''}>🆕 Новая</option>
+          <option value="working" ${l.status==='working'?'selected':''}>⚡ В работе</option>
+          <option value="done" ${l.status==='done'?'selected':''}>✅ Завершена</option>
+          <option value="lost" ${l.status==='lost'?'selected':''}>❌ Отказ</option>
+        </select>
+      </td>
+      <td class="td-time">${formatTime(l.createdAt)}</td>
+      <td style="font-size:12px;color:var(--muted2);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.note||'—')}</td>
+      <td>
+        <button class="act-btn" onclick="openDetail(${l.id})" title="Просмотр">👁</button>
+        <button class="act-btn" onclick="openEditModal(${l.id})" title="Редактировать">✏️</button>
+        <button class="act-btn" onclick="if(confirm('Удалить?'))deleteLeadById(${l.id})" title="Удалить" style="border-color:rgba(231,76,60,.2);color:var(--red)">🗑</button>
+      </td>
+    </tr>
+  `).join('');
+  document.getElementById('newBadge').textContent = getLeads().filter(l=>l.status==='new').length;
+}
+
+function filterByStatus(status, el){
+  currentFilter = status;
+  document.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderLeads();
+}
+function filterLeads(){ renderLeads(); }
+
+function updateStatus(id, status){
+  const leads = getLeads();
+  const l = leads.find(x=>x.id===id);
+  if(l){ l.status=status; saveLeads(leads); renderDashboard(); }
+  crmToast('Статус обновлён');
+}
+
+function deleteLeadById(id){
+  saveLeads(getLeads().filter(l=>l.id!==id));
+  renderLeads(); renderDashboard();
+  crmToast('Заявка удалена');
+}
+
+// ─────────────────────────────────────────────
+// CLIENTS (done leads)
+// ─────────────────────────────────────────────
+function renderClients(){
+  const clients = getLeads().filter(l=>l.status==='done');
+  const tbody = document.getElementById('clientsBody');
+  if(!clients.length){
+    tbody.innerHTML = `<tr class="empty-row"><td colspan="7">Нет завершённых клиентов</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = clients.map((l,i)=>`
+    <tr>
+      <td style="color:var(--muted);font-size:11px">${i+1}</td>
+      <td class="td-name">${esc(l.name)}</td>
+      <td class="td-phone"><a href="tel:${l.phone}">${esc(l.phone)}</a></td>
+      <td>${esc(l.plan||'—')}</td>
+      <td class="td-time">${formatDate(l.createdAt)}</td>
+      <td style="font-size:12px;color:var(--muted2)">${esc(l.note||'—')}</td>
+      <td>
+        <button class="act-btn" onclick="openDetail(${l.id})" title="Просмотр">👁</button>
+        <button class="act-btn" onclick="openEditModal(${l.id})" title="Редактировать">✏️</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// ─────────────────────────────────────────────
+// MODAL
+// ─────────────────────────────────────────────
+function openAddModal(){
+  editingId = null;
+  document.getElementById('modalTitle').textContent = '+ Новая заявка';
+  document.getElementById('mId').value = '';
+  document.getElementById('mName').value = '';
+  document.getElementById('mPhone').value = '';
+  document.getElementById('mZone').value = '';
+  document.getElementById('mPlan').value = '';
+  document.getElementById('mStatus').value = 'new';
+  document.getElementById('mNote').value = '';
+  document.getElementById('mDeleteBtn').style.display = 'none';
+  openModal('leadModal');
+}
+
+function openEditModal(id){
+  const l = getLeads().find(x=>x.id===id);
+  if(!l) return;
+  editingId = id;
+  document.getElementById('modalTitle').textContent = 'Редактировать заявку';
+  document.getElementById('mId').value = id;
+  document.getElementById('mName').value = l.name||'';
+  document.getElementById('mPhone').value = l.phone||'';
+  document.getElementById('mZone').value = l.zone||'';
+  document.getElementById('mPlan').value = l.plan||'';
+  document.getElementById('mStatus').value = l.status||'new';
+  document.getElementById('mNote').value = l.note||'';
+  document.getElementById('mDeleteBtn').style.display = 'inline-flex';
+  openModal('leadModal');
+}
+
+function saveLead(){
+  const name = document.getElementById('mName').value.trim();
+  const phone = document.getElementById('mPhone').value.trim();
+  if(!name||!phone){ crmToast('Заполните имя и телефон',true); return; }
+  const leads = getLeads();
+  if(editingId){
+    const l = leads.find(x=>x.id===editingId);
+    if(l){ l.name=name;l.phone=phone;l.zone=document.getElementById('mZone').value;l.plan=document.getElementById('mPlan').value;l.status=document.getElementById('mStatus').value;l.note=document.getElementById('mNote').value; }
+  } else {
+    leads.unshift({id:Date.now(),name,phone,zone:document.getElementById('mZone').value,plan:document.getElementById('mPlan').value,status:document.getElementById('mStatus').value,note:document.getElementById('mNote').value,createdAt:new Date().toISOString()});
+  }
+  saveLeads(leads);
+  closeModal('leadModal');
+  loadAll();
+  crmToast(editingId?'Заявка обновлена':'Заявка добавлена');
+}
+
+function deleteLead(){
+  if(!editingId) return;
+  if(!confirm('Удалить эту заявку?')) return;
+  saveLeads(getLeads().filter(l=>l.id!==editingId));
+  closeModal('leadModal');
+  loadAll();
+  crmToast('Заявка удалена');
+}
+
+function openDetail(id){
+  const l = getLeads().find(x=>x.id===id);
+  if(!l) return;
+  const statusLabels = {new:'🆕 Новая',working:'⚡ В работе',done:'✅ Завершена',lost:'❌ Отказ'};
+  document.getElementById('detailBody').innerHTML = `
+    <div class="detail-row"><strong>Имя</strong><span>${esc(l.name)}</span></div>
+    <div class="detail-row"><strong>Телефон</strong><a href="tel:${l.phone}" style="color:var(--gold);text-decoration:none;font-family:'DM Mono'">${esc(l.phone)}</a></div>
+    <div class="detail-row"><strong>Зона</strong><span>${esc(l.zone||'—')}</span></div>
+    <div class="detail-row"><strong>Тариф</strong><span>${esc(l.plan||'—')}</span></div>
+    <div class="detail-row"><strong>Статус</strong><span>${statusLabels[l.status]||l.status}</span></div>
+    <div class="detail-row"><strong>Создана</strong><span>${new Date(l.createdAt).toLocaleString('ru-RU')}</span></div>
+    <div class="detail-row"><strong>Заметка</strong><span style="white-space:pre-wrap">${esc(l.note||'—')}</span></div>
+    <div style="margin-top:20px;display:flex;gap:10px">
+      <button class="mf-save" onclick="closeModal('detailModal');openEditModal(${l.id})" style="flex:1">✏️ Редактировать</button>
+      <a href="tel:${l.phone}" class="mf-save" style="flex:1;text-decoration:none;text-align:center">📞 Позвонить</a>
+    </div>
+  `;
+  openModal('detailModal');
+}
+
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-bg').forEach(m => m.addEventListener('click', e => { if(e.target===m) m.classList.remove('open'); }));
+
+// ─────────────────────────────────────────────
+// SETTINGS
+// ─────────────────────────────────────────────
+function renderSettings(){
+  const tg = getTgSettings();
+  document.getElementById('sTgToken').value = tg.token||'';
+  document.getElementById('sTgChatId').value = tg.chatId||'';
+  document.getElementById('sLogin').value = AUTH.login||'admin';
+  const leads = getLeads();
+  document.getElementById('settingsTotal').textContent = leads.length;
+  document.getElementById('settingsLast').textContent = leads.length ? new Date(leads[0].createdAt).toLocaleString('ru-RU') : '—';
+}
+
+function saveTgSettings(){
+  const token = document.getElementById('sTgToken').value.trim();
+  const chatId = document.getElementById('sTgChatId').value.trim();
+  localStorage.setItem('crm_tg', JSON.stringify({token,chatId}));
+  crmToast('Настройки Telegram сохранены');
+}
+
+async function testTelegram(){
+  const tg = getTgSettings();
+  const token = document.getElementById('sTgToken').value.trim() || tg.token;
+  const chatId = document.getElementById('sTgChatId').value.trim() || tg.chatId;
+  if(!token||!chatId){ crmToast('Введите токен и chat ID', true); return; }
+  try{
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({chat_id:chatId,text:'✅ *CHALLENGE CRM* — тест успешен!\n\nУведомления настроены и работают.',parse_mode:'Markdown'})
+    });
+    const data = await res.json();
+    if(data.ok) crmToast('✅ Тестовое сообщение отправлено!');
+    else crmToast('Ошибка: '+data.description, true);
+  }catch(e){ crmToast('Ошибка соединения', true); }
+}
+
+function saveCredentials(){
+  const login = document.getElementById('sLogin').value.trim();
+  const p1 = document.getElementById('sPass').value;
+  const p2 = document.getElementById('sPass2').value;
+  if(!login){ crmToast('Введите логин', true); return; }
+  if(p1 && p1!==p2){ crmToast('Пароли не совпадают', true); return; }
+  if(p1 && p1.length < 6){ crmToast('Пароль минимум 6 символов', true); return; }
+  AUTH.login = login;
+  if(p1) AUTH.pass = p1;
+  localStorage.setItem('crm_auth', JSON.stringify(AUTH));
+  document.getElementById('sPass').value = '';
+  document.getElementById('sPass2').value = '';
+  crmToast('Данные для входа обновлены');
+}
+
+function clearAllData(){
+  if(!confirm('Удалить ВСЕ заявки? Это действие нельзя отменить.')) return;
+  localStorage.removeItem('challenge_leads');
+  loadAll();
+  crmToast('Все данные удалены');
+}
+
+// ─────────────────────────────────────────────
+// EXPORT CSV
+// ─────────────────────────────────────────────
+function exportCSV(statusFilter=''){
+  let leads = getLeads();
+  if(statusFilter) leads = leads.filter(l=>l.status===statusFilter);
+  if(!leads.length){ crmToast('Нет данных для экспорта', true); return; }
+  const headers = ['ID','Имя','Телефон','Зона','Тариф','Статус','Дата','Заметка'];
+  const statusMap = {new:'Новая',working:'В работе',done:'Завершена',lost:'Отказ'};
+  const rows = leads.map(l=>[
+    l.id,
+    `"${(l.name||'').replace(/"/g,'""')}"`,
+    l.phone||'',
+    `"${(l.zone||'').replace(/"/g,'""')}"`,
+    `"${(l.plan||'').replace(/"/g,'""')}"`,
+    statusMap[l.status]||l.status,
+    new Date(l.createdAt).toLocaleString('ru-RU'),
+    `"${(l.note||'').replace(/"/g,'""')}"`
+  ].join(','));
+  const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download = `challenge_leads_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  crmToast('CSV скачан');
+}
+
+// ─────────────────────────────────────────────
+// HELPERS
+// ─────────────────────────────────────────────
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function statusBadge(s){
+  const m = {new:'<span class="badge new">Новая</span>',working:'<span class="badge working">В работе</span>',done:'<span class="badge done">Завершена</span>',lost:'<span class="badge lost">Отказ</span>'};
+  return m[s]||s;
+}
+function formatTime(iso){
+  try{
+    const d = new Date(iso);
+    const now = new Date();
+    const diff = now - d;
+    if(diff < 3600000) return Math.round(diff/60000)+'м назад';
+    if(diff < 86400000) return Math.round(diff/3600000)+'ч назад';
+    return d.toLocaleDateString('ru-RU');
+  }catch{return '—'}
+}
+function formatDate(iso){
+  try{ return new Date(iso).toLocaleDateString('ru-RU'); }catch{return '—'}
+}
+function crmToast(msg, err=false){
+  const t = document.getElementById('crmToast');
+  t.textContent = msg;
+  t.className = 'crm-toast' + (err?' err':'') + ' show';
+  setTimeout(()=>t.classList.remove('show'), 3500);
+}
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+// Seed demo data if empty
+if(!getLeads().length){
+  const demo = [
+    {id:1000,name:'Азиз Каримов',phone:'+998901234567',zone:'🥊 Fight Zone (бокс, MMA)',plan:'Premium — 280,000 сум/мес',status:'new',note:'',createdAt:new Date(Date.now()-1800000).toISOString()},
+    {id:1001,name:'Малика Юсупова',phone:'+998901234568',zone:'🧖 SPA & Beauty Zone',plan:'Старт — 150,000 сум/мес',status:'working',note:'Перезвонить в среду',createdAt:new Date(Date.now()-86400000).toISOString()},
+    {id:1002,name:'Бобур Рашидов',phone:'+998901234569',zone:'🏋️ Тренажерный зал',plan:'Ultra — 480,000 сум/мес',status:'done',note:'Оплатил',createdAt:new Date(Date.now()-172800000).toISOString()},
+    {id:1003,name:'Дилноза Хасанова',phone:'+998901234570',zone:'🎯 Персональные тренировки',plan:'Premium — 280,000 сум/мес',status:'new',note:'',createdAt:new Date(Date.now()-3600000).toISOString()},
+    {id:1004,name:'Сардор Алиев',phone:'+998901234571',zone:'🥊 Fight Zone (бокс, MMA)',plan:'Старт — 150,000 сум/мес',status:'lost',note:'Нашёл дешевле',createdAt:new Date(Date.now()-259200000).toISOString()},
+  ];
+  saveLeads(demo);
+}
+</script>
+</body>
+</html>
